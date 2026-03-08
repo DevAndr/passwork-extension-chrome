@@ -3,6 +3,7 @@ import { usePasswords } from '../../hooks/usePasswords.ts';
 import { useLogout } from '../../hooks/useAuth.ts';
 import PasswordItem from '../components/PasswordItem.tsx';
 import Logo from "../components/Logo.tsx";
+import {Loader2} from "lucide-react";
 
 export default function PasswordsPage() {
   const [search, setSearch] = useState('');
@@ -30,7 +31,7 @@ export default function PasswordsPage() {
       />
 
       <div className="flex flex-col gap-1.5">
-        {isLoading && <div className="text-gray-400 text-[13px]">Загрузка...</div>}
+        {isLoading && <div className="text-gray-400 text-[13px] flex items-center justify-center h-full"><Loader2 className='size-4 animate-spin'/></div>}
 
         {!isLoading && passwords?.length === 0 && (
           <div className="text-gray-400 text-[13px]">Нет паролей</div>
