@@ -1,24 +1,42 @@
-import './App.css'
+import { useEffect, useState } from 'react';
+import { Routes, Route, Navigate, useNavigate } from 'react-router';
+import { isAuthenticated, hasMasterKey } from '../storage/storage.ts';
+import LoginPage from './pages/LoginPage.tsx';
+import MasterKeyPage from './pages/MasterKeyPage.tsx';
+import PasswordsPage from './pages/PasswordsPage.tsx';
 
-function App() {
-    const getTab = async () => {
-        const [tab] = await chrome.tabs.query({
-            active: true,
-            currentWindow: true
-        });
+function AppRoutes() {
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
 
-        alert(tab.url);
-    };
+  useEffect(() => {
+    (async () => {
+      const authed = await isAuthenticated();
+      const hasMK = await hasMasterKey();
 
-    return (
-        <div style={{ padding: 20 }}>
-            <h2>My Extension</h2>
+      if (!authed) {
+        navigate('/login', { replace: true });
+      } else if (!hasMK) {
+        navigate('/master-key', { replace: true });
+      } else {
+        navigate('/passwords', { replace: true });
+      }
+      setLoading(false);
+    })();
+  }, [navigate]);
 
-            <button onClick={getTab}>
-                Get current tab
-            </button>
-        </div>
-    );
+  if (loading) return null;
+
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/master-key" element={<MasterKeyPage />} />
+      <Route path="/passwords" element={<PasswordsPage />} />
+      <Route path="*" element={<Navigate to="/login" replace />} />
+    </Routes>
+  );
 }
 
-export default App
+export default function App() {
+  return <AppRoutes />;
+}

@@ -2,10 +2,11 @@ import { defineManifest } from "@crxjs/vite-plugin";
 
 export default defineManifest({
     manifest_version: 3,
-    name: "React Chrome Extension",
+    name: "Passwork",
     version: "1.0.0",
+    description: "Password manager extension",
 
-    permissions: ["storage", "tabs", "activeTab"],
+    permissions: ["storage", "tabs", "activeTab", "clipboardWrite"],
 
     background: {
         service_worker: "src/background/background.ts",
@@ -13,7 +14,7 @@ export default defineManifest({
     },
 
     action: {
-        default_popup: "src/index.html"
+        default_popup: "index.html"
     },
 
     content_scripts: [
