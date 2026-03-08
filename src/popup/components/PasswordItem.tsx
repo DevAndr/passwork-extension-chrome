@@ -73,7 +73,7 @@ export default function PasswordItem({ entry }: Props) {
   };
 
   return (
-    <div className="relative bg-gray-900 border border-gray-700 rounded-lg px-3 py-2.5">
+    <div className="relative bg-mist-900 border border-mist-700 rounded-lg px-3 py-2.5">
       <div className="flex justify-between items-start gap-2">
         <div className="flex flex-col gap-0.5 min-w-0 flex-1">
           <span className="font-semibold text-sm text-gray-100">{entry.title}</span>
@@ -98,21 +98,21 @@ export default function PasswordItem({ entry }: Props) {
             onClick={fillOnPage}
             title="Заполнить на странице"
           >
-            <PencilLine className='size-4 text-amber-200'/>
+            <PencilLine className='size-4 text-mist-500 hover:text-mist-400'/>
           </button>
           <button
             className="bg-transparent border-none p-1 text-base cursor-pointer rounded text-gray-400 hover:bg-gray-800 hover:text-gray-100"
             onClick={copyPassword}
             title="Копировать пароль"
           >
-            {copied === 'password' ? 'Copied' : <Copy className='size-4 text-amber-200'/>}
+            {copied === 'password' ? 'Copied' : <Copy className='size-4 text-mist-500 hover:text-mist-400'/>}
           </button>
           <button
             className="bg-transparent border-none p-1 text-base cursor-pointer rounded text-gray-400 hover:bg-gray-800 hover:text-gray-100"
             onClick={revealPassword}
             title="Показать пароль"
           >
-            {revealed ? <EyeOff className='size-4 text-amber-200'/> : <Eye className='size-4 text-amber-200'/>}
+            {revealed ? <EyeOff className='size-4 text-mist-500 hover:text-mist-400'/> : <Eye className='size-4 text-mist-500 hover:text-mist-400'/>}
           </button>
         </div>
       </div>

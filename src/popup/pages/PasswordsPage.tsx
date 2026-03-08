@@ -14,7 +14,7 @@ export default function PasswordsPage() {
       <div className="flex justify-between items-center mb-1">
         <Logo />
         <button
-          className="px-3 py-1.5 text-xs bg-red-600 text-white rounded-lg cursor-pointer transition-colors hover:bg-red-500"
+          className="px-3 py-1.5 text-xs bg-red-900 text-white rounded-lg cursor-pointer transition-colors hover:bg-red-500"
           onClick={() => logout.mutate()}
         >
           Выйти
@@ -26,7 +26,7 @@ export default function PasswordsPage() {
         placeholder="Поиск..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className="w-full px-3 py-2.5 border border-gray-700 rounded-lg text-sm outline-none transition-colors bg-gray-900 text-gray-100 placeholder-gray-500 focus:border-blue-500 mb-3"
+        className="w-full px-3 py-2.5 border border-gray-700 rounded-lg text-sm outline-none transition-colors bg-mist-900 text-gray-100 placeholder-mist-500 focus:border-blue-500 mb-3"
       />
 
       <div className="flex flex-col gap-1.5">

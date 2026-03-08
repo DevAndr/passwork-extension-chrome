@@ -3,5 +3,5 @@
 body {
   width: 360px;
   min-height: 480px;
-  @apply bg-gray-950 text-gray-100;
+  @apply bg-mist-950 text-gray-100;
 }

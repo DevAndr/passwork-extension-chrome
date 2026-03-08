@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { getTokens, setTokens, clearAuth } from '../storage/storage.ts';
 
-const API_BASE = 'http://localhost:3030/api';
+const API_BASE =  (import.meta.env.VITE_API_URL ?? "http://localhost:3030/api/");
 
 const client = axios.create({
   baseURL: API_BASE,
